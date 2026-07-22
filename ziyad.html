@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Branding Portfolio - ZIYAD TRYSTAN RABBANI SARWONO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND ANIMASI ESTETIK --- */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0b0f19 0%, #030712 100%);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            opacity: 0.45;
+            border-radius: 50%;
+            animation: moveBlobs 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #ec4899, #6366f1);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 30%;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            animation-delay: -10s;
+        }
+
+        @keyframes moveBlobs {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(80px, -50px) scale(1.15); }
+            100% { transform: translate(-50px, 80px) scale(0.95); }
+        }
+
+        /* Ambient Grid Lines Background */
+        .grid-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+
+        /* --- GLASSMORPHISM & UTILITIES --- */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <div id="interactiveModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xl z-[100] hidden items-center justify-center p-4 transition-all duration-300" onclick="closeModal()">
+        <div class="relative max-w-3xl w-full glass-card rounded-3xl overflow-hidden border border-slate-700 shadow-2xl transform transition-all scale-95 opacity-0" id="modalContainer" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-slate-800/80 hover:bg-red-500/20 hover:text-red-400 text-slate-300 w-10 h-10 rounded-full flex items-center justify-center z-10 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-6 h-64 md:h-auto relative overflow-hidden bg-slate-900">
+                    <img id="modalImg" src="" alt="Detail" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-center">
+                    <span id="modalCategory" class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2">Kategori</span>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-white mb-3">Judul Detail</h3>
+                    <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed mb-6">Deskripsi penjelasan detail...</p>
+                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/30 font-medium text-xs uppercase tracking-wider transition">Tutup Detail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full bg-[#030712]/70 backdrop-blur-xl z-50 border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-lg font-extrabold tracking-wider text-white flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-indigo-500 animate-ping"></span>
+                ZIYAD<span class="text-indigo-400">TRYSTAN</span>
+            </a>
+            
+            <div class="hidden lg:flex space-x-8 font-medium text-xs uppercase tracking-wider text-slate-300">
+                <a href="#beranda" class="hover:text-indigo-400 transition">Beranda</a>
+                <a href="#aktivitas" class="hover:text-indigo-400 transition">Aktivitas</a>
+                <a href="#galeri" class="hover:text-indigo-400 transition">Galeri</a>
+                <a href="#pengalaman" class="hover:text-indigo-400 transition">Pengalaman</a>
+                <a href="#story" class="hover:text-indigo-400 transition">Story Life</a>
+                <a href="#ringkasan" class="hover:text-indigo-400 transition">Ringkasan</a>
+                <a href="#kontak" class="hover:text-indigo-400 transition">Kontak</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="mailto:izzytrystan2806@gmail.com" title="Kirim Email" class="w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-red-500/20 hover:text-red-400 transition text-slate-300">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn" class="w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-blue-500/20 hover:text-blue-400 transition text-slate-300">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-6">
+                    <i class="fa-solid fa-sparkles text-indigo-400"></i> Personal Branding Showcase
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight text-white tracking-tight">
+                    Halo, Saya <br>
+                    <span class="text-gradient">ZIYAD TRYSTAN RABBANI SARWONO</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg mt-6 leading-relaxed font-normal">
+                    Seorang Siswa SMKN 22 Jakarta dan peminat dunia teknologi informasi yang terus berinovasi. Berfokus pada pengelolaan infrastruktur jaringan, teknologi cloud, serta pengembangan solusi digital yang efisien dan estetik.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="#pengalaman" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-indigo-600/30 transition transform hover:-translate-y-0.5">
+                        Lihat Pengalaman
+                    </a>
+                    <a href="#galeri" class="px-6 py-3.5 rounded-xl glass-card hover:bg-slate-800 text-slate-200 font-semibold text-xs uppercase tracking-wider transition">
+                        Eksplor Galeri
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative w-72 h-88 sm:w-80 sm:h-96">
+                    <div class="absolute -top-4 -left-4 w-full h-full bg-indigo-500/20 rounded-3xl filter blur-2xl animate-pulse"></div>
+                    <div class="relative w-full h-full rounded-3xl overflow-hidden glass-card p-3 border border-slate-700/80 shadow-2xl">
+                        <img src="c:\Users\user\Pictures\WhatsApp Image 2026-07-22 at 5.25.19 PM.jpeg" 
+                             alt="Profile Photo" 
+                             class="w-full h-full object-cover rounded-2xl hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="aktivitas" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Rangkaian Kegiatan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Aktivitas & Fokus Utama</h2>
+                <p class="text-slate-400 mt-3 text-sm">Bidang eksplorasi dan rutinitas profesional yang sedang aktif dijalani.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-indigo-500/20">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Infrastruktur & Jaringan</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Pengelolaan server Linux, manajemen BIND DNS, serta perencanaan instalasi jaringan Fiber Optik yang optimal.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-purple-500/20">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Cloud Operations</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Implementasi cloud AWS, kontainerisasi dengan Amazon ECS, dan penyusunan sistem log monitoring real-time.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-pink-500/10 text-pink-400 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-pink-500/20">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Problem Solving</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Pendekatan berbasis logika matematika terapan dan pemecahan masalah teknis untuk meningkatkan performa sistem.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Dokumentasi Visual</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Galeri Foto</h2>
+                <p class="text-slate-400 mt-3 text-sm">Klik salah satu foto di bawah ini untuk melihat detail momen dan penjelasannya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1.5 transition duration-300"
+                     onclick="openModal('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80', 'Infrastruktur Data Center', 'Networking', 'Dokumentasi saat melakukan penataan kabel dan konfigurasi rack server di pusat data.')"
+                     data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Galeri 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="px-4 py-2 bg-indigo-600/80 text-white rounded-full text-xs font-semibold backdrop-blur-md"><i class="fa-solid fa-expand mr-2"></i>Klik untuk perbesar</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-white text-base">Infrastruktur Data Center</h4>
+                        <p class="text-slate-400 text-xs mt-1">Sistem & Network Engineering</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1.5 transition duration-300"
+                     onclick="openModal('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80', 'Penyambungan Fiber Optik', 'Hardware', 'Momen pengerjaan fusion splicing pada kabel serat optik untuk koneksi berkecepatan tinggi.')"
+                     data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" alt="Galeri 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="px-4 py-2 bg-indigo-600/80 text-white rounded-full text-xs font-semibold backdrop-blur-md"><i class="fa-solid fa-expand mr-2"></i>Klik untuk perbesar</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-white text-base">Penyambungan Fiber Optik</h4>
+                        <p class="text-slate-400 text-xs mt-1">Instalasi Lapangan FTTH</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1.5 transition duration-300"
+                     onclick="openModal('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80', 'Monitoring System Cloud', 'Cloud Ops', 'Sesi pengujian dan analisa trafik server menggunakan dashboard AWS CloudWatch secara real-time.')"
+                     data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Galeri 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="px-4 py-2 bg-indigo-600/80 text-white rounded-full text-xs font-semibold backdrop-blur-md"><i class="fa-solid fa-expand mr-2"></i>Klik untuk perbesar</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-white text-base">Monitoring System Cloud</h4>
+                        <p class="text-slate-400 text-xs mt-1">DevOps & Cloud AWS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Jejak Langkah</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Pengalaman Kerja & Proyek</h2>
+                <p class="text-slate-400 mt-3 text-sm">Klik kartu pengalaman di bawah ini untuk melihat rincian detail kontribusi yang dilakukan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-3xl cursor-pointer hover:border-indigo-500/50 transition duration-300 group"
+                     onclick="openModal('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80', 'AWS Cloud Infrastructure Setup', 'Project Cloud', 'Merancang dan mengimplementasikan deployment container ECS di AWS, lengkap dengan penataan log CloudWatch dan notifikasi alarm SNS.')"
+                     data-aos="fade-right">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl border border-indigo-500/20">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-indigo-400 transition">AWS Infrastructure Specialist</h3>
+                            <p class="text-xs text-slate-400">Implementasi Cloud Operations</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Mengelola kontainerisasi aplikasi menggunakan Amazon ECS serta mengonfigurasi otomatisasi alur pemantauan resource...
+                    </p>
+                    <div class="mt-4 flex items-center text-xs font-semibold text-indigo-400">
+                        <span>Baca Selengkapnya</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 sm:p-8 rounded-3xl cursor-pointer hover:border-indigo-500/50 transition duration-300 group"
+                     onclick="openModal('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80', 'Fiber Optic Network Blueprint', 'Project Telecom', 'Membuat modul dan presentasi komprehensif 30 slide mengenai arsitektur FTTH, OLT/ONT, teknik penyambungan serat optik, hingga estimasi biaya.')"
+                     data-aos="fade-left">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl border border-purple-500/20">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition">Fiber Optic Infrastructure Designer</h3>
+                            <p class="text-xs text-slate-400">Perancangan Topologi Jaringan</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Menyusun studi kelayakan dan blueprint teknis penyebaran kabel serat optik untuk efisiensi jaringan komunikasi...
+                    </p>
+                    <div class="mt-4 flex items-center text-xs font-semibold text-purple-400">
+                        <span>Baca Selengkapnya</span>
+                        <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Sisi Personal</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Story Life</h2>
+                <p class="text-slate-400 mt-3 text-sm">Cerita, pandangan hidup, dan pengalaman bermakna dibalik layar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden" data-aos="fade-right">
+                    <div class="absolute -right-6 -bottom-6 text-indigo-500/10 text-9xl font-black select-none pointer-events-none">01</div>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-coffee text-indigo-400 mr-2"></i> Logika & Kopi Malam</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Proses pemecahan masalah (troubleshooting) dalam IT sering kali membawa kepuasan tersendiri. Terkadang bug server atau masalah routing DNS yang sulit dipecahkan selama bertaut-taut jam justru menemukan titik terangnya saat ditemani secangkir kopi hangat di kesunyian malam.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden" data-aos="fade-left">
+                    <div class="absolute -right-6 -bottom-6 text-purple-500/10 text-9xl font-black select-none pointer-events-none">02</div>
+                    <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-square-root-variable text-purple-400 mr-2"></i> Matematika & Keteraturan</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Bagi saya, matematika bukan sekadar angka di atas kertas, melainkan bahasa dasar dari struktur logika. Mempelajari rumus finansial dan fungsi invers membantu mempertajam analisa dalam merancang arsitektur sistem yang efisien dan minim error.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ringkasan" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Ringkasan Spesifikasi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Tabel Ringkasan Keahlian</h2>
+                <p class="text-slate-400 mt-3 text-sm">Matriks kompetensi teknis dan status fokus proyek terbaru.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden p-2" data-aos="fade-up">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-300 text-xs font-bold uppercase tracking-wider bg-slate-900/60">
+                                <th class="p-4">Kategori</th>
+                                <th class="p-4">Bidang Fokus</th>
+                                <th class="p-4">Teknologi / Tools</th>
+                                <th class="p-4">Status Proyek</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60 text-sm text-slate-300">
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 font-semibold text-white">Infrastruktur</td>
+                                <td class="p-4">Jaringan Fiber Optik (FTTH)</td>
+                                <td class="p-4">OLT, ONT, Fusion Splicer</td>
+                                <td class="p-4"><span class="px-3 py-1 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20">Selesai (Blueprint)</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 font-semibold text-white">Cloud System</td>
+                                <td class="p-4">Container Ops & Monitoring</td>
+                                <td class="p-4">AWS ECS, CloudWatch, SNS</td>
+                                <td class="p-4"><span class="px-3 py-1 text-[11px] font-semibold bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">Aktif Berjalan</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 font-semibold text-white">Server Administration</td>
+                                <td class="p-4">Linux Administration & DNS</td>
+                                <td class="p-4">BIND DNS, Ubuntu, phpMyAdmin</td>
+                                <td class="p-4"><span class="px-3 py-1 text-[11px] font-semibold bg-purple-500/10 text-purple-400 rounded-full border border-purple-500/20">Maintenance</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 font-semibold text-white">Riset & Analisis</td>
+                                <td class="p-4">Matematika Terapan & Finansial</td>
+                                <td class="p-4">Algoritma & Inverse Functions</td>
+                                <td class="p-4"><span class="px-3 py-1 text-[11px] font-semibold bg-pink-500/10 text-pink-400 rounded-full border border-pink-500/20">Eksplorasi Rutin</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-16 px-6" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto glass-card rounded-3xl p-8 md:p-12 border border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <div class="md:col-span-7 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Call to Action</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Terima kasih telah berkunjung.</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Jika kamu berminat untuk berdiskusi, berkolaborasi, atau sekadar bertukar ide mengenai teknologi, jangan ragu untuk menghubungi saya.
+                    </p>
+                </div>
+
+                <div class="md:col-span-5 md:border-l md:border-slate-800 md:pl-10 space-y-4">
+                    <h4 class="text-lg font-bold text-white">Mari Terhubung</h4>
+                    <div class="space-y-3 pt-2 text-sm">
+                        <a href="mailto:izzytrystan2806@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-indigo-400 transition">
+                            <i class="fa-solid fa-envelope text-indigo-400 w-5"></i>
+                            <span>izzytrystan2806@gmail.com</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-indigo-400 transition">
+                            <i class="fa-brands fa-linkedin text-indigo-400 w-5"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-slate-800/80 bg-slate-950/80">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-slate-400 text-xs">© 2026 ZIYAD TRYSTAN RABBANI SARWONO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Inisialisasi Animate On Scroll
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Fungsi Buka & Tutup Modal Pop-up Interaktif
+        function openModal(imgSrc, title, category, desc) {
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCategory').innerText = category;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            const modal = document.getElementById('interactiveModal');
+            const container = document.getElementById('modalContainer');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                container.classList.remove('scale-95', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('interactiveModal');
+            const container = document.getElementById('modalContainer');
+            
+            container.classList.remove('scale-100', 'opacity-100');
+            container.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
